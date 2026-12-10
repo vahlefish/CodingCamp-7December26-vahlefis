@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Expenses & Budget Visualizer - Track your expenses, set category budgets, and visualize spending patterns">
+    <title>Expenses & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section with Total Balance -->
+    <header>
+        <h1>Expenses & Budget Visualizer</h1>
+        <div id="total-balance-container">
+            <p class="balance-label">Total Balance</p>
+            <p id="total-balance" class="balance-amount">$0.00</p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Transaction Input Form -->
+        <section id="transaction-form-section" class="form-section">
+            <h2>Add New Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input 
+                        type="text" 
+                        id="item-name" 
+                        name="item-name" 
+                        placeholder="Enter item name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        name="amount" 
+                        placeholder="0.00"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Fun">Fun</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input 
+                        type="date" 
+                        id="date" 
+                        name="date" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="add-transaction-btn" class="btn-primary">
+                    Add Transaction
+                </button>
+
+                <div id="form-error" class="error-message" role="alert" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <!-- Content Grid: Transaction List and Budget Tracker -->
+        <div class="content-grid">
+            <!-- Transaction List Section -->
+            <section id="transaction-list-section" class="card">
+                <h2>Transaction History</h2>
+                <div id="transaction-list" class="transaction-list" role="list" aria-label="List of expense transactions">
+                    <!-- Transactions will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Budget Tracker Section -->
+            <section id="budget-tracker-section" class="card">
+                <h2>Budget Tracker</h2>
+                <div id="budget-tracker" class="budget-tracker">
+                    <!-- Budget categories will be dynamically inserted here -->
+                    <div class="budget-category" data-category="Food">
+                        <h3 class="category-name">Food</h3>
+                        <div class="budget-details">
+                            <p class="budget-spent">Spent: <span id="food-spent">$0.00</span></p>
+                            <p class="budget-limit">Limit: <span id="food-limit">$0.00</span></p>
+                            <p class="budget-remaining">Remaining: <span id="food-remaining">$0.00</span></p>
+                        </div>
+                        <div class="budget-input-group">
+                            <label for="food-budget-input">Set Budget:</label>
+                            <input 
+                                type="number" 
+                                id="food-budget-input" 
+                                class="budget-input"
+                                data-category="Food"
+                                placeholder="0.00"
+                                step="0.01"
+                                min="0"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="budget-category" data-category="Transport">
+                        <h3 class="category-name">Transport</h3>
+                        <div class="budget-details">
+                            <p class="budget-spent">Spent: <span id="transport-spent">$0.00</span></p>
+                            <p class="budget-limit">Limit: <span id="transport-limit">$0.00</span></p>
+                            <p class="budget-remaining">Remaining: <span id="transport-remaining">$0.00</span></p>
+                        </div>
+                        <div class="budget-input-group">
+                            <label for="transport-budget-input">Set Budget:</label>
+                            <input 
+                                type="number" 
+                                id="transport-budget-input" 
+                                class="budget-input"
+                                data-category="Transport"
+                                placeholder="0.00"
+                                step="0.01"
+                                min="0"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="budget-category" data-category="Fun">
+                        <h3 class="category-name">Fun</h3>
+                        <div class="budget-details">
+                            <p class="budget-spent">Spent: <span id="fun-spent">$0.00</span></p>
+                            <p class="budget-limit">Limit: <span id="fun-limit">$0.00</span></p>
+                            <p class="budget-remaining">Remaining: <span id="fun-remaining">$0.00</span></p>
+                        </div>
+                        <div class="budget-input-group">
+                            <label for="fun-budget-input">Set Budget:</label>
+                            <input 
+                                type="number" 
+                                id="fun-budget-input" 
+                                class="budget-input"
+                                data-category="Fun"
+                                placeholder="0.00"
+                                step="0.01"
+                                min="0"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Visual Analytics Section -->
+        <section id="chart-section" class="card">
+            <h2>Spending by Category</h2>
+            <div id="chart-container">
+                <canvas id="expense-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Expenses & Budget Visualizer. All data is stored locally in your browser.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

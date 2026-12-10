@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Button Style Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-container {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Delete Button Style Test</h1>
+        
+        <div class="test-section">
+            <h2>Delete Button - Default State</h2>
+            <button class="btn-delete">Delete</button>
+            <p style="margin-top: 1rem; color: #666;">
+                Should display: Red background, white text, rounded corners
+            </p>
+        </div>
+
+        <div class="test-section">
+            <h2>Delete Button - Hover State</h2>
+            <button class="btn-delete">Hover Over Me</button>
+            <p style="margin-top: 1rem; color: #666;">
+                Should display: Darker red on hover
+            </p>
+        </div>
+
+        <div class="test-section">
+            <h2>Delete Button in Transaction Context</h2>
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <div class="transaction-name">Grocery Shopping</div>
+                    <div class="transaction-meta">
+                        <span class="transaction-category Food">Food</span>
+                        <span>2026-12-26</span>
+                    </div>
+                </div>
+                <span class="transaction-amount">$45.50</span>
+                <button class="btn-delete">Delete</button>
+            </div>
+            <p style="margin-top: 1rem; color: #666;">
+                Delete button should align properly with transaction item
+            </p>
+        </div>
+
+        <div class="test-section">
+            <h2>Accessibility Test</h2>
+            <button class="btn-delete">Delete</button>
+            <p style="margin-top: 1rem; color: #666;">
+                Minimum touch target: 44x44px (check with browser dev tools)
+            </p>
+        </div>
+
+        <div class="test-section">
+            <h2>Multiple Delete Buttons</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn-delete">Delete 1</button>
+                <button class="btn-delete">Delete 2</button>
+                <button class="btn-delete">Delete 3</button>
+                <button class="btn-delete">Delete 4</button>
+            </div>
+            <p style="margin-top: 1rem; color: #666;">
+                All buttons should have consistent styling
+            </p>
+        </div>
+    </div>
+</body>
+</html>
